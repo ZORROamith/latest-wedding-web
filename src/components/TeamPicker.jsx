@@ -32,6 +32,41 @@ function Divider({ className }) {
   );
 }
 
+// Frosted glass card that tilts towards the mouse or finger, with a coloured glow underneath
+function GlassCard({ color, active, dim, children, ...props }) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const move = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setTilt({
+      x: (0.5 - (e.clientY - r.top) / r.height) * 18,
+      y: ((e.clientX - r.left) / r.width - 0.5) * 18,
+    });
+  };
+  const reset = () => setTilt({ x: 0, y: 0 });
+
+  return (
+    <div className="flex-1 flex" style={{ perspective: 700 }} onPointerMove={move} onPointerLeave={reset} onPointerUp={reset} onPointerCancel={reset}>
+      <motion.button
+        {...props}
+        animate={{ rotateX: tilt.x, rotateY: tilt.y, y: active ? -8 : 0 }}
+        whileTap={{ scale: 0.95 }}
+        transition={{ type: "spring", stiffness: 250, damping: 18 }}
+        className="relative flex-1 py-5 rounded-2xl flex flex-col items-center justify-end gap-1 backdrop-blur-md"
+        style={{
+          transformStyle: "preserve-3d",
+          background: `linear-gradient(145deg, rgba(255,255,255,0.65), ${color}${active ? "66" : "1F"})`,
+          border: `1px solid ${active ? color : "rgba(255,255,255,0.85)"}`,
+          boxShadow: `0 18px 28px -10px ${color}${active ? "CC" : "66"}, inset 0 1px 0 rgba(255,255,255,0.9)`,
+          opacity: dim ? 0.75 : 1,
+          cursor: props.disabled ? "default" : "pointer",
+        }}
+      >
+        {children}
+      </motion.button>
+    </div>
+  );
+}
+
 export default function TeamPicker() {
   const [votes, setVotes] = useState({ bride: 0, groom: 0 });
   const [chosen, setChosen] = useState(() => localStorage.getItem("weddingTeam2027") || null);
@@ -87,24 +122,17 @@ export default function TeamPicker() {
 
   const renderButton = (key) => {
     const team = TEAMS[key];
-    // Solid before voting and when chosen; white with coloured text if the other team was chosen
-    const solid = !chosen || chosen === key;
-    const text = solid ? "#FFF6F1" : team.textColor;
+    const lift = { transform: "translateZ(28px)" }; // floats the content above the glass
     return (
-      <motion.button
-        whileTap={{ scale: 0.95 }}
+      <GlassCard
+        color={team.color}
+        active={chosen === key}
+        dim={!!chosen && chosen !== key}
         onClick={() => pick(key)}
         disabled={!!chosen || saving}
-        className="relative flex-1 py-5 rounded-2xl flex flex-col items-center justify-end gap-1 transition-all duration-300"
-        style={{
-          background: solid ? team.color : "#FFFFFFD9",
-          border: `1px solid ${team.color}`,
-          boxShadow: chosen === key ? `0 0 22px ${team.color}AA` : "none",
-          cursor: chosen ? "default" : "pointer",
-        }}
       >
-        <span className="text-xl h-7">{leader === key ? "👑" : ""}</span>
-        <span className="text-3xl">{team.icon}</span>
+        <span className="text-xl h-7" style={lift}>{leader === key ? "👑" : ""}</span>
+        <span className="text-4xl" style={lift}>{team.icon}</span>
         <AnimatePresence>
           {burst === key && (
             <motion.span
@@ -119,9 +147,9 @@ export default function TeamPicker() {
             </motion.span>
           )}
         </AnimatePresence>
-        <span style={{ fontFamily: caps, color: text, fontSize: 13, letterSpacing: "0.1em" }}>{team.label}</span>
-        <span style={{ fontFamily: body, color: text, fontSize: 14 }}>{votes[key]} strong</span>
-      </motion.button>
+        <span style={{ ...lift, fontFamily: caps, color: team.textColor, fontSize: 13, fontWeight: 600, letterSpacing: "0.1em" }}>{team.label}</span>
+        <span style={{ ...lift, fontFamily: body, color: team.textColor, fontSize: 14 }}>{votes[key]} strong</span>
+      </GlassCard>
     );
   };
 
