@@ -9,6 +9,40 @@ const photos = [1, 2, 3, 4, 5, 7, 8, 9].map((n) => ({
 
 const serif = "'Cormorant Garamond', serif";
 
+// Frosted glass button that tilts towards the mouse or finger, with a pink glow underneath
+function GlassButton({ children, onClick }) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const move = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setTilt({
+      x: (0.5 - (e.clientY - r.top) / r.height) * 30,
+      y: ((e.clientX - r.left) / r.width - 0.5) * 18,
+    });
+  };
+  const reset = () => setTilt({ x: 0, y: 0 });
+
+  return (
+    <div style={{ perspective: 700 }} onPointerMove={move} onPointerLeave={reset} onPointerUp={reset} onPointerCancel={reset}>
+      <motion.button
+        onClick={onClick}
+        animate={{ rotateX: tilt.x, rotateY: tilt.y }}
+        whileHover={{ y: -6 }}
+        whileTap={{ scale: 0.95 }}
+        transition={{ type: "spring", stiffness: 250, damping: 18 }}
+        className="px-8 py-5 rounded-2xl backdrop-blur-md cursor-pointer"
+        style={{
+          transformStyle: "preserve-3d",
+          background: "linear-gradient(145deg, rgba(255,255,255,0.65), #E85D8E33)",
+          border: "1px solid rgba(255,255,255,0.85)",
+          boxShadow: "0 18px 28px -10px #E85D8EAA, inset 0 1px 0 rgba(255,255,255,0.9)",
+        }}
+      >
+        <span className="block" style={{ transform: "translateZ(28px)" }}>{children}</span>
+      </motion.button>
+    </div>
+  );
+}
+
 export default function Glimpses() {
   const [showPhotos, setShowPhotos] = useState(false);
 
@@ -64,21 +98,20 @@ export default function Glimpses() {
 
       <AnimatePresence mode="wait">
         {!showPhotos ? (
-          <motion.button
+          <motion.div
             key="btn"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9 }}
             transition={{ delay: 0.5, duration: 0.5 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setShowPhotos(true)}
-            className="px-8 py-4 rounded-full mb-10"
-            style={{ border: "1.5px solid #4A2A00", background: "rgba(255,246,241,0.7)", cursor: "pointer" }}
+            className="mb-10"
           >
-            <span style={{ fontFamily: "'Cinzel', serif", color: "#3D2400", fontWeight: 700, letterSpacing: "0.15em", fontSize: 12 }}>
-              ✦ Tap to see Glimpses ✦
-            </span>
-          </motion.button>
+            <GlassButton onClick={() => setShowPhotos(true)}>
+              <span style={{ fontFamily: "'Cinzel', serif", color: "#8A1546", fontWeight: 700, letterSpacing: "0.15em", fontSize: 12 }}>
+                ✦ Tap to see Glimpses ✦
+              </span>
+            </GlassButton>
+          </motion.div>
         ) : (
           <motion.p
             key="hint"
