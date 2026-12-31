@@ -161,7 +161,7 @@ export default function TeamPicker() {
         WebkitMaskImage: "linear-gradient(to bottom, transparent 0, black 80px)",
       }}
     >
-      <PhotoBackground src="/bg-1.jpg" top="#3C1C25" bottom="#E3A5B0" tint="rgba(255,246,241,0.45)" />
+      <PhotoBackground src="/bg-1.webp" top="#3C1C25" bottom="#E3A5B0" tint="rgba(255,246,241,0.45)" />
       <Divider className="mb-8" />
 
       <p className="text-xs uppercase mb-3 font-semibold" style={{ fontFamily: caps, color: "#6B430F", letterSpacing: "0.2em" }}>

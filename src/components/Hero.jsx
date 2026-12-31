@@ -29,7 +29,7 @@ export default function Hero() {
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage: "url('/couplePic.jpg')",
+          backgroundImage: "url('/couplePic.webp')",
           backgroundSize: "cover",
           // You might want to reset this closer to "center center" now that the text is moved!
           backgroundPosition: "center 20%",

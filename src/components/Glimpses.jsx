@@ -28,7 +28,7 @@ export default function Glimpses() {
         background: "linear-gradient(180deg, #FCE4EA 0%, #FFF6F1 100%)",
       }}
     >
-      <PhotoBackground src="/bg-2.jpg" top="#E3A5B0" bottom="#9A4458" tint="rgba(255,240,240,0.3)" />
+      <PhotoBackground src="/bg-2.webp" top="#E3A5B0" bottom="#9A4458" tint="rgba(255,240,240,0.3)" />
       {/* Divider top */}
       <div className="flex items-center gap-3 mb-10 w-full max-w-xs px-6">
         <div

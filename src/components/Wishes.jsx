@@ -84,7 +84,7 @@ export default function Wishes() {
         background: "linear-gradient(180deg, #7A2E45 0%, #3D1A1A 100%)",
       }}
     >
-      <PhotoBackground src="/bg-4.jpg" top="#6E1F35" bottom="#3B2A2C" tint="rgba(42,10,20,0.3)" />
+      <PhotoBackground src="/bg-4.webp" top="#6E1F35" bottom="#3B2A2C" tint="rgba(42,10,20,0.3)" />
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}

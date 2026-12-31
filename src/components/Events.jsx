@@ -12,7 +12,7 @@ const events = [
     sublocation: "Kuttenellur, Thrissur",
     description: "The wedding ceremonies will continue at 10:30 AM at Chakolas Pavillion Convention Centre, Kuttenellur, Thrissur.",
     dressCode: null,
-    photo: "/wedding.jpg",
+    photo: "/wedding.webp",
     overlay:
       "linear-gradient(to bottom, rgba(100,50,0,0.2) 0%, rgba(60,20,0,0.80) 100%)",
     accentColor: "#E8C987",
@@ -30,7 +30,7 @@ const events = [
     sublocation: "Cherthala",
     description: "We warmly invite you to join us and celebrate this special occasion.",
     dressCode: null,
-    photo: "/reception.jpg",
+    photo: "/reception.webp",
     overlay:
       "linear-gradient(to bottom, rgba(80,20,40,0.3) 0%, rgba(50,10,20,0.82) 100%)",
     accentColor: "#E8A0B0",
@@ -52,7 +52,7 @@ export default function Events() {
       }}
       className="relative isolate pt-10 pb-20 px-5 flex flex-col items-center overflow-hidden"
     >
-      <PhotoBackground src="/bg-3.jpg" top="#9A4458" bottom="#6E1F35" tint="rgba(42,10,20,0.3)" />
+      <PhotoBackground src="/bg-3.webp" top="#9A4458" bottom="#6E1F35" tint="rgba(42,10,20,0.3)" />
       {/* Header */}
       <div className="flex items-center gap-3 mb-6 w-full max-w-xs">
         <div

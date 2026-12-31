@@ -52,7 +52,7 @@ export default function Closing() {
     <section
   className="relative isolate py-20 px-5 flex flex-col items-center overflow-hidden"
 >
-  <PhotoBackground src="/bg-5.jpg" top="#3B2A2C" bottom="#121C16" tint="rgba(10,20,14,0.25)" />
+  <PhotoBackground src="/bg-5.webp" top="#3B2A2C" bottom="#121C16" tint="rgba(10,20,14,0.25)" />
       {/* Floating petals */}
       {PETALS.map((_, i) => (
         <FloatingPetal key={i} index={i} />
