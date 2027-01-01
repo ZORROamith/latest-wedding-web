@@ -42,7 +42,7 @@ export default function Closing() {
     const url =
       "https://calendar.google.com/calendar/render?action=TEMPLATE" +
       "&text=" + encodeURIComponent("Wedding of Vandana & Vaishnav") +
-      "&dates=20270131T040000Z/20270131T050000Z" +
+      "&dates=20270131T050000Z/20270131T060000Z" +
       "&location=" + encodeURIComponent("Chakolas Pavillion Convention Centre, Kuttenellur, Thrissur") +
       "&details=" + details;
     window.open(url, "_blank", "noopener,noreferrer");
@@ -159,7 +159,7 @@ export default function Closing() {
         transition={{ delay: 0.3, duration: 0.6 }}
         whileTap={{ scale: 0.95 }}
         onClick={addToCalendar}
-        className="relative z-10 px-7 py-3 rounded-full mb-16 flex items-center gap-2"
+        className="relative z-10 px-7 py-3 rounded-full flex items-center gap-2"
         style={{
           border: "1px solid #C9A84C",
           background: "transparent",
@@ -172,27 +172,6 @@ export default function Closing() {
       >
         📌 Add to Calendar
       </motion.button>
-        
-         {/* Wedding Photo */}
-<motion.div
-  initial={{ opacity: 0, y: 25, scale: 0.96 }}
-  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-  viewport={{ once: true }}
-  transition={{ duration: 0.8 }}
-  className="relative z-10 w-full max-w-sm px-3 mb-0"
->
-  <img
-    src="/closing-photo.png"
-    alt="Vandana and Vaishnav"
-    loading="lazy"
-    className="relative z-10 flex flex-col items-center mt-0"
-  />
-</motion.div>
-
-
-
-
-
 
       {/* Final sign off */}
       <motion.div
@@ -200,7 +179,7 @@ export default function Closing() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ delay: 0.4, duration: 1 }}
-        className="relative z-10 flex flex-col items-center mt-20"
+        className="relative z-10 flex flex-col items-center mt-14"
       >
         <div className="flex items-center gap-3 mb-3 w-full max-w-xs">
           <div
